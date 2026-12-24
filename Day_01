@@ -1,1 +1,42 @@
+#Meet Your Server
+
+
+whoami - shows the current user
+hostname - server name
+uname -a - Kernel name, hostname, kernel version and CPU
+head -4 /etc/os-release - Shows the OS version, head prints the first 4 lines
+uptime - Linux displays how long a system has been running since its last boot.
+df -h / - Command used to display the amount of total used and available dis space o mounted files systems
+free -h - Displays how much physical RAM and swap memory the system is using and has available by reading data.
+
+
+#Startup Folder Structure
+
+
+mkdir -p ~/startup/{app,config,logs,scripts,backup} - Created multiple dir, 
+cd ~/startup - changed to the startup Dir
+touch app/index.html config/app.conf logs/app.log - created multiple files
+cp config/app.conf backup/ - copy files
+mv app/index.html app/home.html - rename the file
+touch logs/{jan,feb,mar}.log - created log files under the logs dir
+rm logs/jan.log - deleted the jan.log file
+sudo apt install -y tree - installed the tree command
+tree ~/startup - displayed the dir structure
+
+
+#Log Detective
+
+cd ~/startup-changed dir
+for i in $(seq 1 200); do echo "$(date +%T) $(shuf -n1 -e INFO INFO INFO WARN ERROR) user$((RANDOM%5)) request"; done > logs/app.log - generated 200 entries 
+grep -i ERROR logs/app.log  | wc -l - counted total ERROR messeges
+grep ERROR logs/app.log | awk '{print $3}' | sort | uniq -c | sort -nr - Found which user generated the most ERROR messages
+grep -c WARN logs/app.log - counted total WARM messeges
+ 
+tar -czvf backup/startup_backup.tar.gz app config logs scripts - create a backup using tar
+
+touch logs/old1.log logs/old2.log - 2 log file created
+touch -d "10 days ago" logs/old1.log logs/old2.log - modified the date of created log file
+find logs/ -type f -name "*.log" -mtime +7 - find the 7 days old log files 
+find logs/ -type f -name "*.log" -mtime +7 -delete - deleted the 7 days old files
+
 
